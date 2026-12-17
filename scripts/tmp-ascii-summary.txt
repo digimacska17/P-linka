@@ -1,0 +1,13 @@
+files rewritten: 0
+accented separator leftovers (files): 64
+files with ASCII PALINKA_BUILD_ID: 0
+files with ASCII PALINKA-Setup: 1
+PALINKA-BUILD-ID in files: 0
+PALINKA-CPU in files: 0
+PALINKA-SOURCE in files: 0
+PALINKA-Launcher in files: 0
+PALINKA-QuickPlay in files: 0
+PALINKA-CORE in files: 0
+PALINKA.desktop in files: 0
+PALINKA.lnk in files: 0
+PALINKA_TEST_ in files: 0

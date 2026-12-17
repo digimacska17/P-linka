@@ -1,0 +1,170 @@
+﻿--- uppercase GTA ---
+--- accented identifiers ---
+.agents/skills/palinka-release/SKILL.md:12:3. Follow [testing](../../../docs/development/testing.md) including packaging checks. Use scripts/build-release.ps1 on a clean release checkout. Reserve -AllowDirty for local previews. Record checksums and compare ZIP and installer payload paths and hashes, accounting for installer-only metadata. Both executables must carry the same **expected fresh** P├üLINKA-BUILD-ID. Confirm retired shaders are absent.
+.github/workflows/agent-checks.yml:60:      P├üLINKA_EVIDENCE_FIXTURE: '1'
+.github/workflows/linux.yml:74:          echo "P├üLINKA_BUILD_ID=${GITHUB_SHA:0:12}-$(date -u +%Y%m%d%H%M%S)" >> "$GITHUB_ENV"
+.github/workflows/linux.yml:92:            "$native" "$GITHUB_SHA" "$P├üLINKA_BUILD_ID" "${hash%% *}"
+README.md:66:V├ílassz dedik├ílt P├üLINKA-mapp├ít a telep├şt├ęshez.
+apps/larp/build.rs:44:/// Embeds `P├üLINKA_BUILD_ID` (set by `scripts/build-release.ps1` to the commit
+apps/larp/build.rs:49:    println!("cargo:rerun-if-env-changed=P├üLINKA_BUILD_ID");
+apps/larp/build.rs:50:    let id = std::env::var("P├üLINKA_BUILD_ID").ok().filter(|v| !v.is_empty());
+apps/larp/build.rs:51:    println!("cargo:rustc-env=P├üLINKA_BUILD_ID={}", id.as_deref().unwrap_or("dev"));
+apps/larp/src/main.rs:76:/// `P├üLINKA-BUILD-ID:<id>;` for the release script to check and logged at start.
+apps/larp/src/main.rs:78:static BUILD_ID: &str = concat!("P├üLINKA-BUILD-ID:", env!("P├üLINKA_BUILD_ID"), ";");
+apps/larp/src/main.rs:301:    std::hint::black_box("P├üLINKA-CPU:x86-64-v3;");
+apps/larp/src/translate.rs:1155:        const CHILD: &str = "P├üLINKA_TEST_OFFLINE_STACK";
+apps/larp/tests/shader_output.rs:97:            assert!(log.contains("P├üLINKA-Setup.exe") && log.contains("palinka-win64.zip"), "{log}");
+crates/larp-gpu/src/barriers.rs:407:    *ON.get_or_init(|| std::env::var_os("P├üLINKA_SCOPED_BARRIERS").is_some_and(|v| v == "1"))
+crates/larp-gpu/src/detile_gpu.rs:396:    *ON.get_or_init(|| batch_setting(std::env::var("P├üLINKA_BATCH_DETILE").ok().as_deref()))
+crates/larp-gpu/src/pipeline/manifest.rs:109:    "P├üLINKA_BATCH_DETILE",
+crates/larp-gpu/src/shader_replace.rs:807:             Using the translation. Reinstall with P├üLINKA-Setup.exe or extract the full palinka-win64.zip."
+crates/larp-gpu/tests/v072_cache_compat.rs:2://! Set P├üLINKA_SHADER_REPLACE_DIR to check a staged package instead of the build tree.
+crates/larp-gpu/tests/v072_cache_compat.rs:238:            foreach ($name in $env:P├üLINKA_HASH_FILES.Split('|')) {
+crates/larp-gpu/tests/v072_cache_compat.rs:242:        .env("P├üLINKA_HASH_FILES", names.join("|"))
+crates/larp-gpu/tests/v072_cache_compat.rs:268:    let package = std::env::var_os("P├üLINKA_SHADER_REPLACE_DIR");
+crates/larp-gpu/tests/v072_cache_compat.rs:275:        "missing {}: build larp first or set P├üLINKA_SHADER_REPLACE_DIR to a staged shader-replace folder",
+crates/larp-hle/src/modules/gameinput/mnk.rs:3128:        if std::env::var_os("P├üLINKA_TEST_BINDINGS_CHILD").is_none() {
+crates/larp-hle/src/modules/gameinput/mnk.rs:3133:                .env("P├üLINKA_TEST_BINDINGS_CHILD", &path)
+crates/larp-hle/src/modules/gameinput/mnk.rs:3142:        let path = PathBuf::from(std::env::var_os("P├üLINKA_TEST_BINDINGS_CHILD").unwrap());
+crates/larp-hle/src/modules/lifecycle.rs:355:    const CHILD: &str = "P├üLINKA_TEST_WINDOW_LOST";
+crates/larp-hle/src/modules/placement.rs:1218:        let Ok(expected) = std::env::var("P├üLINKA_TEST_AUDIO_MMCSS") else {
+crates/larp-hle/src/modules/placement.rs:1222:                    .env("P├üLINKA_TEST_AUDIO_MMCSS", value.unwrap_or("0"))
+crates/larp-hle/src/modules/xmem/placeholder_tests/wine_sentinel.rs:109:    const CHILD: &str = "P├üLINKA_TEST_XMEM_REMAP_CHILD";
+docs/development/regressions.md:15:Build larp with the release DXC first or point P├üLINKA_SHADER_REPLACE_DIR at the extracted package's shader-replace directory. The v072_cache_compat integration target checks format, key and replacement pins. The key integration target plus vendor, shader_cache and pipeline blob unit tests cover manifest parsing, policy parity, source fallback, digest keys and disk reuse accounting. Record actual profile hits and fallback separately. See [engineering lessons](../engineering/lessons.md).
+docs/visual-regression.md:99:adapter runs after publication. Fixture jobs set P├üLINKA_EVIDENCE_FIXTURE=1.
+docs/visual-regression.md:115:Each exact line includes P├üLINKA_EVIDENCE followed by a space and one JSON object
+evals/README.md:9:Live regression runs append to ignored `evals/runs/outcomes.jsonl`. Set P├üLINKA_OUTCOMES_PATH to a shared private absolute F: JSONL path to serialize multiple worktrees. Never publish this log. Terminal hooks can pass a structured event to recordOutcome or pipe it to `node scripts/outcomes.mjs`. For a finalized verification report use `node scripts/outcomes.mjs --report <report.json>`. Set P├üLINKA_EVIDENCE_FIXTURE=1 for synthetic jobs and P├üLINKA_DRY_RUN=1 for dry runs. Queue snapshots are observations only.
+evals/README.md:11:Pass a stable operation-specific task ID and full Git revision. P├üLINKA_TASK_ID supplies optional local context. The adapter appends the operation to it or hashes the immutable subject when context is absent. Repeated terminal events for the same pair are ignored. Only explicit accepted, rejected or reverted outcomes count as such. Passing tests alone leave the outcome unknown. Model and harness are optional identifiers. Keep prompts, contributor content, paths and credentials out of events. If appending fails, preserve the original file and check the reported lock or incomplete tail before retrying. Never remove a live writer's lock.
+launcher/src-tauri/build.rs:54:    println!("cargo:rerun-if-env-changed=P├üLINKA_BUILD_ID");
+launcher/src-tauri/build.rs:55:    let id = env::var("P├üLINKA_BUILD_ID").ok().filter(|v| !v.is_empty());
+launcher/src-tauri/build.rs:56:    println!("cargo:rustc-env=P├üLINKA_BUILD_ID={}", id.as_deref().unwrap_or("dev"));
+launcher/src-tauri/build.rs:57:    println!("cargo:rerun-if-env-changed=P├üLINKA_SOURCE_COMMIT");
+launcher/src-tauri/build.rs:58:    let commit = env::var("P├üLINKA_SOURCE_COMMIT").unwrap_or_else(|_| "dev".into());
+launcher/src-tauri/build.rs:59:    println!("cargo:rustc-env=P├üLINKA_SOURCE_COMMIT={commit}");
+launcher/src-tauri/src/config.rs:619:        let launcher = Path::new("P├üLINKA-Launcher.exe");
+launcher/src-tauri/src/cpu.rs:6:const V3_MARKER: &[u8] = b"P├üLINKA-CPU:x86-64-v3;";
+launcher/src-tauri/src/cpu.rs:92:        assert!(check(&["bmi2"], || marked_v3(&b"P├üLINKA-CPU:x86-64-v2;"[..])).is_none());
+launcher/src-tauri/src/diagnostics.rs:240:    let launcher_build = env!("P├üLINKA_BUILD_ID");
+launcher/src-tauri/src/diagnostics/tests.rs:225:    let exe = b"MZ...P├üLINKA-BUILD-ID:123456789abc-20261212000000;";
+launcher/src-tauri/src/diagnostics/tests.rs:274:    for bytes in [&b"malformed"[..], b"MZ...P├üLINKA-BUILD-ID:123456789abc-20261212000000;P├üLINKA-BUILD-ID:123456789abc-20261212000001;"] {
+launcher/src-tauri/src/instance.rs:374:        const SHARED: &str = "P├üLINKA_TEST_SHARED_INSTALL";
+launcher/src-tauri/src/instance.rs:461:        const CHILD_DIR: &str = "P├üLINKA_TEST_INSTANCE_DIRECTORY";
+launcher/src-tauri/src/instance/forward.rs:122:        const IPC: &str = "P├üLINKA_TEST_FORWARD";
+launcher/src-tauri/src/instance/lease/tests.rs:49:    const ROLE: &str = "P├üLINKA_TEST_LEASE_ROLE";
+launcher/src-tauri/src/instance/lease/tests.rs:50:    const DIR: &str = "P├üLINKA_TEST_LEASE_DIR";
+launcher/src-tauri/src/main.rs:666:/// `P├üLINKA-BUILD-ID:<id>;` for scripts/build-release.ps1 to check.
+launcher/src-tauri/src/main.rs:668:static BUILD_ID: &str = concat!("P├üLINKA-BUILD-ID:", env!("P├üLINKA_BUILD_ID"), ";");
+launcher/src-tauri/src/main.rs:707:        "P├üLINKA-SOURCE:", env!("P├üLINKA_SOURCE_COMMIT"), ":", env!("CARGO_PKG_VERSION"), ";"
+launcher/src-tauri/src/pcsetup.rs:147:        Self::of(crate::updater::installed_build_id(&config.paths.larp_exe), env!("P├üLINKA_BUILD_ID"))
+launcher/src-tauri/src/pcsetup.rs:152:            Self::Paired => format!("build {}", env!("P├üLINKA_BUILD_ID")),
+launcher/src-tauri/src/pcsetup.rs:184:                env!("P├üLINKA_BUILD_ID"),
+launcher/src-tauri/src/pcsetup.rs:543:        let launcher = temp.path().join("P├üLINKA-Launcher.exe");
+launcher/src-tauri/src/pcsetup.rs:1015:        fs::write(&config.paths.larp_exe, format!("MZ\0P├üLINKA-BUILD-ID:{OLD_RUNTIME};")).unwrap();
+launcher/src-tauri/src/platform/linux/lease.rs:61:    if std::env::var_os("P├üLINKA_TEST_MONITOR").is_some() {
+launcher/src-tauri/src/platform/linux/lease.rs:82:        .env("P├üLINKA_TEST_MONITOR", "1");
+launcher/src-tauri/src/platform/linux/paths.rs:204:    if env.value("P├üLINKA_RUNNER") == Some(OsStr::new("wine")) {
+launcher/src-tauri/src/platform/linux/paths.rs:224:            .then(|| env.path("P├üLINKA_DEV_ROOT"))
+launcher/src-tauri/src/platform/linux/paths.rs:285:            .env_remove("P├üLINKA_EXPECTED_CORE");
+launcher/src-tauri/src/platform/linux/paths.rs:287:            cmd.env("P├üLINKA_EXPECTED_CORE", &self.core);
+launcher/src-tauri/src/platform/linux/runner.rs:102:        let inherited = env.value("P├üLINKA_RUNNER").unwrap_or(OsStr::new("proton"));
+launcher/src-tauri/src/platform/linux/runner.rs:179:            .insert("P├üLINKA_RUNNER".into(), opts.runner.name().into());
+launcher/src-tauri/src/platform/linux/shortcut.rs:46:        "[Desktop Entry]\nType=Application\nName=P├üLINKA\nExec=\"{quoted}\" {ARG}\nPath={dir}\nTerminal=false\nX-P├üLINKA-QuickPlay=true\n"
+launcher/src-tauri/src/process/tests_linux.rs:78:        .env("P├üLINKA_RUNNER", "proton")
+launcher/src-tauri/src/process/tests_linux.rs:79:        .env_remove("P├üLINKA_DEV_ROOT");
+launcher/src-tauri/src/runtimes/tests_contract.rs:141:#[ignore = "set P├üLINKA_TEST_NR_ARCHIVE to the pinned standalone ZIP for an offline extraction check"]
+launcher/src-tauri/src/runtimes/tests_contract.rs:143:    let zip = std::env::var_os("P├üLINKA_TEST_NR_ARCHIVE").unwrap();
+launcher/src-tauri/src/tests_contract.rs:29:    const FIXTURE: &str = "P├üLINKA_LAUNCHER_CONTRACT_FIXTURE";
+launcher/src-tauri/src/updater.rs:275:        .user_agent(format!("P├üLINKA-Launcher/{CURRENT_VERSION}"))
+launcher/src-tauri/src/updater.rs:933:        let runner = b"MZ...P├üLINKA-BUILD-ID:123456789abc-20261212000000;";
+launcher/src-tauri/src/updater.rs:1505:            zw.write_all(b"NEW-P├üLINKA-CORE").unwrap();
+launcher/src-tauri/src/updater.rs:1523:        assert_eq!(fs::read(dir.path().join("palinka.exe")).unwrap(), b"NEW-P├üLINKA-CORE");
+launcher/src-tauri/src/updater/history.rs:173:            .strip_prefix(b"P├üLINKA-BUILD-ID:")
+launcher/src-tauri/src/updater/history.rs:307:        let core = b"MZ...P├üLINKA-BUILD-ID:123456789abc-20261212000000;";
+launcher/src-tauri/src/updater/history.rs:319:        assert!(build_stamp(b"MZ...P├üLINKA-BUILD-ID:dev;").is_err());
+launcher/src-tauri/src/updater/install.rs:749:        let previous = b"MZ...P├üLINKA-BUILD-ID:123456789abc-20261212000000;launcher-config.json";
+launcher/src-tauri/src/updater/install.rs:872:    #[ignore = "Pass an official release ZIP and its tag via P├üLINKA_TEST_RELEASE_ZIP and P├üLINKA_TEST_RELEASE_TAG"]
+launcher/src-tauri/src/updater/install.rs:874:        let file = File::open(std::env::var_os("P├üLINKA_TEST_RELEASE_ZIP").unwrap()).unwrap();
+launcher/src-tauri/src/updater/install.rs:875:        let tag = std::env::var("P├üLINKA_TEST_RELEASE_TAG").unwrap();
+launcher/src/locales/de.ts:116:  "The shader-replace folder has no P├üLINKA shader files. Extract shader-replace again from the complete release archive.": "Der Ordner shader-replace enth├Ąlt keine P├üLINKA-Shader. Entpacke shader-replace erneut aus dem vollst├Ąndigen Versionsarchiv.",
+launcher/src/locales/de.ts:213:  "Check for a P├üLINKA update and try again.": "Suche nach P├üLINKA-Updates und versuche es erneut.",
+launcher/src/locales/de.ts:336:  "Choose a save folder separate from the current P├üLINKA saves.": "W├Ąhle einen Ordner, der vom aktuellen P├üLINKA-Spielstandordner getrennt ist.",
+launcher/src/locales/de.ts:345:  " Your previous P├üLINKA saves were kept in {0}.": " Deine bisherigen P├üLINKA-Spielst├Ąnde bleiben in {0} erhalten.",
+launcher/src/locales/de.ts:429:  "Bring your story saves over. Your current P├üLINKA saves are backed up first, never deleted.": "├ťbernimm deine Spielst├Ąnde aus dem Storymodus. Deine aktuellen P├üLINKA-Spielst├Ąnde werden vorher gesichert und nie gel├Âscht.",
+launcher/src/locales/de.ts:477:  "Clean ({0} P├üLINKA shader files, no foreign shader packs).": "In Ordnung ({0} P├üLINKA-Shaderdateien, keine fremden Shader-Pakete).",
+launcher/src/locales/de.ts:688:  "Found {0} unrecognized extra file(s) in shader-replace. Clean them so only P├üLINKA's shipped shaders remain.": "Unbekannte Zusatzdateien in shader-replace: {0}. Entferne sie, damit nur die mitgelieferten P├üLINKA-Shader ├╝brig bleiben.",
+launcher/src/locales/de.ts:782:  "Join the P├üLINKA server on Fluxer": "Dem P├üLINKA-Server auf Fluxer beitreten",
+launcher/src/locales/de.ts:1119:  "P├üLINKA version": "P├üLINKA-Version",
+launcher/src/locales/de.ts:1286:  "P├üLINKA community": "P├üLINKA-Community",
+launcher/src/locales/de.ts:1287:  "P├üLINKA update": "P├üLINKA-Update",
+linux/README.md:30:Settings live in `$XDG_CONFIG_HOME/palinka/launcher-config.json` (usually `~/.config/palinka/launcher-config.json`), with launcher logs under `logs/` in the same directory. For portable settings, create `palinka-portable.txt` beside the launcher before first use. **Inherit** preserves environment variables and in-game settings. Explicit graphics overrides pin the corresponding F10 settings until you switch back to **Inherit**. Blank paths use the defaults below. An exported `WINEPREFIX` applies only to the runner selected by `P├üLINKA_RUNNER` in the shell (Proton by default).
+linux/README.md:57:export P├üLINKA_RUNNER=wine
+linux/README.md:102:Use a clean checkout of the release commit on x86-64 Ubuntu 22.04 with the pinned Rust toolchain, Node 24, pnpm 11.21.0 and the native dependencies listed in `.github/workflows/linux.yml`. Run `bash linux/build-native.sh`. It builds the shared frontend and the native release executable, then prints the build ID, path and SHA-256. To match an existing Windows build, set `P├üLINKA_BUILD_ID` to that buildÔÇÖs ID before running the script.
+linux/build-native.sh:8:id=${P├üLINKA_BUILD_ID:-${commit:0:12}-$(date -u +%Y%m%d%H%M%S)}
+linux/build-native.sh:10:export P├üLINKA_BUILD_ID="$id" P├üLINKA_SOURCE_COMMIT="$commit"
+linux/common.sh:54:    if [[ -n ${P├üLINKA_EXPECTED_CORE:-} ]]; then
+linux/common.sh:55:        [[ $bin/palinka.exe == "$P├üLINKA_EXPECTED_CORE" && ! -L $bin/palinka.exe ]] ||
+linux/common.sh:151:    runner=${P├üLINKA_RUNNER:-proton}
+linux/common.sh:176:        *) die 'P├üLINKA_RUNNER must be proton or wine.' ;;
+linux/package.py:43:BUILD = re.compile(rb"P├üLINKA-BUILD-ID:([^;\x00]{1,96});")
+linux/package.py:44:SOURCE = re.compile(rb"P├üLINKA-SOURCE:([^;\x00]{1,128});")
+linux/tests/launcher.sh:52:export PROTONPATH="$scratch/Proton" P├üLINKA_RUNNER=proton WINEPREFIX="$scratch/prefix"
+linux/tests/launcher.sh:68:reject 'selected runtime changed' env P├üLINKA_EXPECTED_CORE="$scratch/other.exe" bash "$setup" --install-compiler
+linux/tests/launcher.sh:69:reject 'Missing Microsoft shader compiler' env P├üLINKA_EXPECTED_CORE="$package/palinka.exe" bash "$setup" --check
+linux/tests/launcher.sh:279:export P├üLINKA_RUNNER=wine
+linux/tests/native_smoke.py:86:    (stage / "palinka.exe").write_bytes(f"P├üLINKA-BUILD-ID:{args.build_id};".encode())
+linux/tests/native_smoke.py:136:               XDG_DATA_HOME=str(home / "data"), P├üLINKA_RUNNER="proton", PROTONPATH=str(tools),
+linux/tests/test_package.py:64:        marker = f"P├üLINKA-BUILD-ID:{build};".encode()
+linux/tests/test_package.py:67:        source = f"P├üLINKA-SOURCE:{commit}:1.2.3;".encode()
+linux/tests/test_package.py:95:                    blob + b"P├üLINKA-BUILD-ID:bbbbbbbbbbbb-20260101000000;"):
+scripts/build-release.ps1:109:# The build IDs (`P├üLINKA-BUILD-ID:<commit12>-<yyyyMMddHHmmss>;`) found in an executable's bytes.
+scripts/build-release.ps1:112:    @([regex]::Matches($text, 'P├üLINKA-BUILD-ID:([0-9a-f]{12}-\d{14});') | ForEach-Object { $_.Groups[1].Value } |
+scripts/build-release.ps1:284:        P├üLINKA_BUILD_ID = $buildId
+scripts/build-release.ps1:292:        P├üLINKA_BUILD_ID = $buildId
+scripts/build-release.ps1:366:$setupName = 'P├üLINKA-Setup.exe'
+scripts/check.ps1:9:P├üLINKA_SHADER_REPLACE_DIR selects a staged package instead of the default paths.
+scripts/check.ps1:55:        if ($env:P├üLINKA_SHADER_REPLACE_DIR -or (Test-Path -LiteralPath 'target\shader-replace')) {
+scripts/check.ps1:64:        if (-not $env:P├üLINKA_SHADER_REPLACE_DIR -and (Test-Path -LiteralPath $staged)) {
+scripts/check.ps1:66:                $env:P├üLINKA_SHADER_REPLACE_DIR = $staged
+scripts/check.ps1:69:                $env:P├üLINKA_SHADER_REPLACE_DIR = $null
+scripts/evidence/proof.py:326:    if not hook.is_file() or os.getenv("P├üLINKA_EVIDENCE_FIXTURE") == "1":
+scripts/evidence/telemetry.py:1:"""Replay exact, process-bound P├üLINKA_EVIDENCE records. Rounded summaries are insufficient."""
+scripts/evidence/telemetry.py:18:MARKER = "P├üLINKA_EVIDENCE "
+scripts/evidence/telemetry.py:45:    require(rows, "missing exact P├üLINKA_EVIDENCE telemetry")
+scripts/lib/Proof.psm1:53:    if not any(os.getenv(k) for k in ("CI", "P├üLINKA_FIXTURE", "P├üLINKA_DRY_RUN", "P├üLINKA_OUTCOMES_DISABLED")):
+scripts/lib/Proof.psm1:91:SETUP = "P├üLINKA-Setup.exe"
+scripts/lib/Proof.psm1:121:    markers = set(re.findall(rb"P├üLINKA-BUILD-ID:([0-9a-f]{12}-[0-9]{14});", data))
+scripts/outcomes.mjs:16:  const file = process.env.P├üLINKA_OUTCOMES_PATH
+scripts/outcomes.mjs:19:    throw Error('P├üLINKA_OUTCOMES_PATH must be a private absolute F: JSONL file')
+scripts/outcomes.mjs:33:  const context = event.task ?? (process.env.P├üLINKA_TASK_ID && process.env.P├üLINKA_TASK_ID + '/' + kind)
+scripts/outcomes.mjs:96:  if (process.env.P├üLINKA_EVIDENCE_FIXTURE === '1' || process.env.CI || process.env.NODE_TEST_CONTEXT || process.env.P├üLINKA_FIXTURE ||
+scripts/outcomes.mjs:97:      process.env.P├üLINKA_DRY_RUN || process.env.P├üLINKA_OUTCOMES_DISABLED === '1') return false
+scripts/palinka-setup.nsi:3:;   /DVERSION=x.y.z /DPAYLOAD=<staged-palinka-win64-dir> /DICON=<icon.ico> /DOUTFILE=<P├üLINKA-Setup.exe>
+scripts/publish-mirror.ps1:8:from -Dist. P├üLINKA-Setup.exe and palinka-linux-x86_64.tar.gz are included when listed in SHA256SUMS.txt.
+scripts/publish-mirror.ps1:35:foreach ($name in 'palinka-win64.zip', 'P├üLINKA-Setup.exe', 'palinka-linux-x86_64.tar.gz') {
+scripts/regressions.mjs:101:    'Check format and input pins. Set P├üLINKA_SHADER_REPLACE_DIR for the staged package.',
+scripts/release-check.ps1:151:    env.pop("P├üLINKA_SHADER_REPLACE_DIR", None)
+scripts/release-check.ps1:165:            suite_env = dict(env, P├üLINKA_SHADER_REPLACE_DIR=str(dist / "palinka-win64/shader-replace"))
+scripts/tests/build-release.ps1:77:    $id = 'P├üLINKA-BUILD-ID:aaaaaaaaaaaa-20260101000000;'
+scripts/tests/build-release.ps1:89:    $stamp = $id + 'P├üLINKA-SOURCE:' + ('a' * 40) + ':1.2.3;'
+scripts/tests/build-release.ps1:100:    Set-FixtureFile 'dist/P├üLINKA-Setup.exe' 'old installer'
+scripts/tests/build-release.ps1:103:    $setup = Join-Path $fixture 'dist\P├üLINKA-Setup.exe'
+scripts/tests/build-release.ps1:122:    try { Assert-PackageFailure 'P├üLINKA-Setup\.exe' } finally { $handle.Dispose() }
+scripts/tests/build-release.ps1:131:        $key = 'P├üLINKA_FIXTURE_' + [guid]::NewGuid().ToString('N')
+scripts/tests/evidence/make_fixture.py:23:os.environ["P├üLINKA_EVIDENCE_FIXTURE"] = "1"
+scripts/tests/evidence/make_fixture.py:41:            path.write_bytes(("inert P├üLINKA-BUILD-ID: fixture " + variant + name).encode())
+scripts/tests/evidence/test_contract.py:123:                path.write_bytes(b"inert P├üLINKA-BUILD-ID: fixture ashader-replace/base.dxil")
+scripts/tests/release-check.ps1:32:        (root / name).write_bytes(("inert P├üLINKA-BUILD-ID:" + ID + ";").encode())
+scripts/tests/release-check.ps1:67:        key = "P├üLINKA_SHADER_REPLACE_DIR"
+scripts/tests/release-check.ps1:262:        marker = b"P├üLINKA-BUILD-ID:" + ID.encode() + b";"
+scripts/verify-release-gate.ps1:7:package selected by P├üLINKA_SHADER_REPLACE_DIR. Full checks the executable's
+scripts/verify-release-gate.ps1:351:    $settings.P├üLINKA_SHADER_REPLACE_DIR = Join-Path (Split-Path -Parent $ExePath) 'shader-replace'
+scripts/virage/test-virage.py:299:            log.write_bytes(original.replace(b'"used":60', b'"used":88').replace(b"P├üLINKA_EVIDENCE", b"\x1b[3mP├üLINKA_EVIDENCE\x1b[0m"))
+scripts/virage/visual-probe.py:615:              "Where-Object { $_.ExecutablePath -eq $env:P├üLINKA_OBSERVED_EXE }; "
+scripts/virage/visual-probe.py:622:                                       env=dict(os.environ, P├üLINKA_OBSERVED_EXE=str(exe.resolve())), timeout=15)
+--- PALINKA_BUILD_ID sample ---
+0
+--- old filenames ---
+--- tauri ---
+C:\Users\softm\OneDrive\Dokumentumok\Pálinka\launcher\src-tauri\tauri.conf.json:3:  "productName": "PÁLINKA",
+C:\Users\softm\OneDrive\Dokumentumok\Pálinka\launcher\src-tauri\tauri.conf.json:5:  "identifier": "app.skuza.palinka",
+C:\Users\softm\OneDrive\Dokumentumok\Pálinka\launcher\src-tauri\tauri.conf.json:16:      "title": "PÁLINKA",
